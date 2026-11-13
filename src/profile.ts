@@ -6,6 +6,7 @@
 // scene plays a built-in globe effect on that chapter: sea, traffic, shadow, or weather.
 // weather, used with scene "weather", is rain, snow, fog, or cloudy.
 // aliases are extra names the guide accepts. Skill icons: https://skillicons.dev
+// secret is a hidden globe visit. It is not a chapter, so the side menu and scroll skip it.
 
 export type Camera = {
   longitude: number
@@ -85,10 +86,19 @@ export type Chapter =
   | CertsChapter
   | ContactChapter
 
+export type SecretVisit = {
+  phrase: string
+  reply: string
+  place: string
+  summary: string
+  camera: Camera
+}
+
 export type Profile = {
   name: string
   siteTitle: string
   navTitle: string
+  secret: SecretVisit
   chapters: Chapter[]
 }
 
@@ -125,6 +135,13 @@ export const profile: Profile = {
   name: "Tey Sui Zer",
   siteTitle: "Sui Zer - Profile",
   navTitle: "Profile",
+  secret: {
+    phrase: "Zoom to Sui Zer's dark secret",
+    reply: "Galešnjak is a heart-shaped island in the Adriatic, seen from straight above.",
+    place: "Galešnjak",
+    summary: "Galešnjak sits in the Pašman Channel of the Adriatic. From straight above, the island is shaped like a heart.",
+    camera: { longitude: 15.38365, latitude: 43.978122, altitude: 1400, tilt: 0, heading: 0 },
+  },
   chapters: [
     {
       kind: "text",
