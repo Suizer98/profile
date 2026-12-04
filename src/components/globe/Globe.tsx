@@ -42,7 +42,8 @@ export function Globe() {
   const ready = useStoryStore((state) => state.ready)
   const storyIndex = useStoryStore((state) => state.index)
   const globeCamera = useGlobeStore((state) => state.camera)
-  const canLook = Boolean(globeCamera) || atWorkplace(storyIndex)
+  const [phone, setPhone] = useState(phoneLayout)
+  const canLook = Boolean(globeCamera) || (atWorkplace(storyIndex) && !phone)
   const [loadError, setLoadError] = useState("")
   const [dragging, setDragging] = useState(false)
 
@@ -105,7 +106,7 @@ export function Globe() {
       return
     }
     const { index } = useStoryStore.getState()
-    if (!atWorkplace(index) || !viewRef.current || event.button > 2) {
+    if (phoneLayout() || !atWorkplace(index) || !viewRef.current || event.button > 2) {
       return
     }
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
@@ -177,6 +178,15 @@ export function Globe() {
     dragStart.current = null
     setDragging(false)
   }
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 767px)")
+    function sync() {
+      setPhone(query.matches)
+    }
+    query.addEventListener("change", sync)
+    return () => query.removeEventListener("change", sync)
+  }, [])
 
   useEffect(() => {
     const exploring = globeCamera !== null
